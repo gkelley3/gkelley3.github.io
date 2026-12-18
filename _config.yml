@@ -28,3 +28,20 @@ exclude:
   - Gemfile.lock
   - portfolio.code-workspace
   - README.md
+
+# Personal information
+author:
+  name: Gavin Kelley
+  headline: Control, Robotics, & Electromechanical Systems
+  affiliation: Electrical Engineering & Physics
+
+  bio: >-
+    My name is Gavin and I'm a control freak.
+
+  # Uncomment after adding your headshot
+  headshot: /assets/images/profile/headshot.png
+
+# Professional links
+github_profile: "https://github.com/gkelley3"
+email: "gavin.kelley527@gmail.com"
+# linkedin: "YOUR_LINKEDIN_URL" (maybe one day)

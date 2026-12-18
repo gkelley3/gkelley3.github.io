@@ -1,0 +1,71 @@
+{% assign ordered_projects = site.projects
+  | sort: "date"
+  | reverse %}
+
+{% assign previous_project = nil %}
+{% assign next_project = nil %}
+
+{% for project in ordered_projects %}
+
+  {% if project.url == page.url %}
+
+    {% unless forloop.first %}
+
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign previous_project = ordered_projects[previous_index] %}
+
+    {% endunless %}
+
+    {% unless forloop.last %}
+
+      {% assign next_index = forloop.index0 | plus: 1 %}
+      {% assign next_project = ordered_projects[next_index] %}
+
+    {% endunless %}
+
+    {% break %}
+
+  {% endif %}
+
+{% endfor %}
+
+
+{% if previous_project or next_project %}
+
+  <nav
+    class="project-pagination"
+    aria-label="Project navigation"
+  >
+
+    {% if previous_project %}
+
+      <a
+        class="pagination-previous"
+        href="{{ previous_project.url | relative_url }}"
+      >
+
+        <span>&larr; Previous project</span>
+        <strong>{{ previous_project.title | escape }}</strong>
+
+      </a>
+
+    {% endif %}
+
+
+    {% if next_project %}
+
+      <a
+        class="pagination-next"
+        href="{{ next_project.url | relative_url }}"
+      >
+
+        <span>Next project &rarr;</span>
+        <strong>{{ next_project.title | escape }}</strong>
+
+      </a>
+
+    {% endif %}
+
+  </nav>
+
+{% endif %}

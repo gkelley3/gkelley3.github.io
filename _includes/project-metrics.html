@@ -1,0 +1,23 @@
+{% if page.metrics and page.metrics.size > 0 %}
+
+  <div class="project-metrics">
+
+    {% for metric in page.metrics %}
+
+      <div class="metric-card">
+
+        <div class="metric-value">
+          {{ metric.value | escape }}
+        </div>
+
+        <div class="metric-label">
+          {{ metric.label | escape }}
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+{% endif %}

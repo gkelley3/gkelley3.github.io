@@ -1,0 +1,124 @@
+---
+layout: default
+---
+
+<!-- Hero section -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <p class="eyebrow">
+      {{ site.author.affiliation }}
+    </p>
+
+    <h1>
+      Hi, I'm {{ site.author.name | split: " " | first }}.
+    </h1>
+
+    <p class="hero-headline">
+      {{ site.author.headline }}
+    </p>
+
+    <p class="hero-description">
+      {{ site.author.bio }}
+    </p>
+
+    <div class="hero-actions">
+
+      <a
+        class="button button-primary"
+        href="{{ '/projects/' | relative_url }}"
+      >
+        Explore projects
+      </a>
+
+      <a
+        class="button button-secondary"
+        href="{{ '/resume/' | relative_url }}"
+      >
+        View résumé
+      </a>
+
+    </div>
+
+    <div class="hero-socials">
+
+      {% if site.github_profile %}
+        <a href="{{ site.github_profile }}">GitHub</a>
+      {% endif %}
+
+      {% if site.linkedin %}
+        <a href="{{ site.linkedin }}">LinkedIn</a>
+      {% endif %}
+
+      {% if site.email %}
+        <a href="mailto:{{ site.email }}">Email</a>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  {% if site.author.headshot %}
+
+    <div class="hero-image">
+
+      <img
+        src="{{ site.author.headshot | relative_url }}"
+        alt="Portrait of {{ site.author.name | escape }}"
+        width="800"
+        height="1000"
+        fetchpriority="high"
+      >
+
+    </div>
+
+  {% endif %}
+
+</section>
+
+
+<!-- Featured projects -->
+
+<section class="home-section">
+
+  <div class="section-heading">
+
+    <h2>Featured Projects</h2>
+
+    <a href="{{ '/projects/' | relative_url }}">
+      All projects &rarr;
+    </a>
+
+  </div>
+
+  {% assign featured_projects = site.projects
+    | where: "featured", true
+    | sort: "date"
+    | reverse %}
+
+  <div class="project-grid">
+
+    {% for project in featured_projects limit: 4 %}
+
+      {% include project-card.html project=project %}
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
+<!-- Additional homepage content -->
+
+{% if content and content != "" %}
+
+  <section class="home-section home-additional">
+
+    {{ content }}
+
+  </section>
+
+{% endif %}

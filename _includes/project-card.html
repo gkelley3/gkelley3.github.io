@@ -1,0 +1,105 @@
+{% assign project = include.project %}
+
+<article
+  class="project-card"
+  data-categories="{{ project.categories | join: '|' | escape }}"
+>
+
+  <a
+    class="project-card-image"
+    href="{{ project.url | relative_url }}"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+
+    {% if project.thumbnail %}
+
+      <img
+        src="{{ project.thumbnail | relative_url }}"
+        alt=""
+        loading="lazy"
+        width="800"
+        height="450"
+      >
+
+    {% else %}
+
+      <div class="project-image-placeholder">
+        {{ project.categories | first | default: "Engineering" }}
+      </div>
+
+    {% endif %}
+
+  </a>
+
+  <div class="project-card-body">
+
+    <div class="project-card-meta">
+
+      {% if project.type %}
+        <span>{{ project.type | escape }}</span>
+      {% endif %}
+
+      {% if project.date %}
+        <time datetime="{{ project.date | date: '%Y-%m-%d' }}">
+          {{ project.date | date: "%b %Y" }}
+        </time>
+      {% endif %}
+
+    </div>
+
+    <h3 class="project-card-title">
+
+      <a href="{{ project.url | relative_url }}">
+        {{ project.title | escape }}
+      </a>
+
+    </h3>
+
+    <p class="project-card-summary">
+      {{ project.summary | escape }}
+    </p>
+
+    {% if project.categories %}
+
+      <div class="tag-list">
+
+        {% for category in project.categories %}
+
+          <span class="tag">
+            {{ category | escape }}
+          </span>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+    {% if project.tags %}
+
+      <div class="tag-list technical-tags">
+
+        {% for tag in project.tags limit: 3 %}
+
+          <span class="tag tag-secondary">
+            {{ tag | escape }}
+          </span>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+    <a
+      class="project-card-link"
+      href="{{ project.url | relative_url }}"
+      aria-label="View project: {{ project.title | escape }}"
+    >
+      View project &rarr;
+    </a>
+
+  </div>
+
+</article>

@@ -6,51 +6,77 @@ permalink: /projects/
 
 # Engineering Projects
 
-A collection of academic, research, and personal engineering projects.
+A collection of academic, research, and personal engineering
+projects spanning robotics, controls, electronics,
+mechatronics, and digital fabrication.
 
-{% assign sorted_projects = site.projects | sort: "date" | reverse %}
-
-{% for project in sorted_projects %}
-
-<div class="project-list-item">
-
-  <h2>
-    <a href="{{ project.url | relative_url }}">
-      {{ project.title }}
-    </a>
-  </h2>
-
-  <p>{{ project.summary }}</p>
-
-  <p>
-    <strong>Categories:</strong>
-    {{ project.categories | join: ", " }}
-  </p>
-
-  <p>
-    <strong>Date:</strong>
-    {{ project.date | date: "%B %Y" }}
-  </p>
-
-</div>
-
-<hr>
-
-{% endfor %}
-
-## Featured Projects
-
-{% assign featured_projects = site.projects
-  | where: "featured", true
+{% assign sorted_projects = site.projects
   | sort: "date"
   | reverse %}
 
-{% for project in featured_projects %}
+{% assign categories = site.projects
+  | map: "categories"
+  | join: "|"
+  | split: "|"
+  | uniq
+  | sort %}
 
-### [{{ project.title }}]({{ project.url | relative_url }})
+<div class="project-filters"
+     role="group"
+     aria-label="Filter projects by category"
+     hidden>
 
-{{ project.summary }}
+  <button
+    type="button"
+    class="filter-button active"
+    data-filter="all"
+    aria-pressed="true"
+  >
+    All Projects
+  </button>
 
-{% endfor %}
+  {% for category in categories %}
 
-[View all projects]({{ "/projects/" | relative_url }})
+    {% unless category == "" %}
+
+      <button
+        type="button"
+        class="filter-button"
+        data-filter="{{ category | escape }}"
+        aria-pressed="false"
+      >
+        {{ category | escape }}
+      </button>
+
+    {% endunless %}
+
+  {% endfor %}
+
+</div>
+
+<p id="project-count"
+   class="project-count"
+   aria-live="polite">
+
+  Showing {{ sorted_projects.size }} projects
+
+</p>
+
+<div class="project-grid" id="project-gallery">
+
+  {% for project in sorted_projects %}
+
+    {% include project-card.html project=project %}
+
+  {% endfor %}
+
+</div>
+
+<p id="no-projects" hidden>
+  No projects are currently available in this category.
+</p>
+
+<script
+  src="{{ '/assets/js/project-filter.js' | relative_url }}"
+  defer>
+</script>

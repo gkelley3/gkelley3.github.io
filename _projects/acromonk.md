@@ -23,7 +23,7 @@ tools:
   - Git
   - LaTeX
 
-thumbnail: /assets/images/projects/acromonk/thumbnail.png
+# thumbnail: /assets/images/projects/acromonk/thumbnail.png
 featured: true
 ---
 

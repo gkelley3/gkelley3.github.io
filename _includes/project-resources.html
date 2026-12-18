@@ -1,0 +1,40 @@
+{% if page.github or page.report or page.video %}
+
+  <div class="project-resource-links">
+
+    {% if page.github %}
+
+      <a
+        class="button button-secondary"
+        href="{{ page.github }}"
+      >
+        Source Code
+      </a>
+
+    {% endif %}
+
+    {% if page.report %}
+
+      <a
+        class="button button-secondary"
+        href="{{ page.report | relative_url }}"
+      >
+        Technical Report (PDF)
+      </a>
+
+    {% endif %}
+
+    {% if page.video %}
+
+      <a
+        class="button button-secondary"
+        href="{{ page.video }}"
+      >
+        Video Demonstration
+      </a>
+
+    {% endif %}
+
+  </div>
+
+{% endif %}
