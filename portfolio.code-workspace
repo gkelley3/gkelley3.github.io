@@ -1,0 +1,24 @@
+{
+    "folders": [
+        {
+            "name": "Engineering Portfolio",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "editor.formatOnSave": true
+    },
+    "extensions": {
+        "recommendations": [
+            "yzhang.markdown-all-in-one",
+            "redhat.vscode-yaml",
+            "esbenp.prettier-vscode",
+            "shopify.ruby-lsp",
+            "eamodio.gitlens"
+        ]
+    }
+}

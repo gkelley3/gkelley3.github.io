@@ -1,3 +1,14 @@
 theme: jekyll-theme-minimal
-title: Your Name
-description: Robotics & Software Engineer | Portfolio
+title: Gavin Kelley
+description: Control & Robotics Engineer | Portfolio
+
+url: "https://gkelley3.github.io"
+baseurl: ""
+
+markdown: kramdown
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - portfolio.code-workspace
+  - README.md
