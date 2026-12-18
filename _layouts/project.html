@@ -1,0 +1,86 @@
+---
+layout: default
+---
+
+<article class="project">
+
+  <div class="project-header">
+
+    <h1>{{ page.title }}</h1>
+
+    {% if page.summary %}
+      <p class="project-summary">
+        {{ page.summary }}
+      </p>
+    {% endif %}
+
+    <div class="project-metadata">
+
+      {% if page.type %}
+        <p><strong>Project Type:</strong> {{ page.type }}</p>
+      {% endif %}
+
+      {% if page.status %}
+        <p><strong>Status:</strong> {{ page.status }}</p>
+      {% endif %}
+
+      {% if page.date %}
+        <p>
+          <strong>Date:</strong>
+          {{ page.date | date: "%B %Y" }}
+        </p>
+      {% endif %}
+
+      {% if page.categories %}
+        <p>
+          <strong>Categories:</strong>
+          {{ page.categories | join: ", " }}
+        </p>
+      {% endif %}
+
+      {% if page.tools %}
+        <p>
+          <strong>Tools:</strong>
+          {{ page.tools | join: ", " }}
+        </p>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="project-content">
+    {{ content }}
+  </div>
+
+  {% if page.github or page.report or page.video %}
+
+    <hr>
+
+    <div class="project-resources">
+
+      <h2>Project Resources</h2>
+
+      {% if page.github %}
+        <p><a href="{{ page.github }}">Source Code</a></p>
+      {% endif %}
+
+      {% if page.report %}
+        <p>
+          <a href="{{ page.report | relative_url }}">
+            Technical Report
+          </a>
+        </p>
+      {% endif %}
+
+      {% if page.video %}
+        <p><a href="{{ page.video }}">Video Demonstration</a></p>
+      {% endif %}
+
+      </div>
+
+  {% endif %}
+
+</article>
