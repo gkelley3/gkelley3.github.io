@@ -1,0 +1,38 @@
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [
+        ['$', '$'],
+        ['\\(', '\\)']
+      ],
+      displayMath: [
+        ['$$', '$$'],
+        ['\\[', '\\]']
+      ],
+      processEscapes: true,
+      tags: 'ams',
+      packages: {
+        '[+]': ['ams']
+      },
+      macros: {
+        bmat: ['\\begin{bmatrix}#1\\end{bmatrix}', 1],
+        pmat: ['\\begin{pmatrix}#1\\end{pmatrix}', 1],
+        R: '\\mathbb{R}',
+        C: '\\mathbb{C}',
+        Z: '\\mathbb{Z}',
+        N: '\\mathbb{N}',
+        diff: '\\mathrm{d}',
+        transpose: '^{\\mathsf{T}}'
+      }
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js">
+</script>
