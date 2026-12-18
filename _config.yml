@@ -1,4 +1,3 @@
-theme: jekyll-theme-minimal
 title: Gavin Kelley
 description: Control & Robotics Engineer | Portfolio
 
@@ -11,19 +10,11 @@ kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
 
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - portfolio.code-workspace
-  - README.md
-
-# Project collections
 collections:
   projects:
     output: true
     permalink: /projects/:name/
 
-# Default front matter
 defaults:
   - scope:
       path: ""
@@ -31,3 +22,9 @@ defaults:
     values:
       layout: project
       featured: false
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - portfolio.code-workspace
+  - README.md

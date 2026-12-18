@@ -1,0 +1,41 @@
+<header class="site-header">
+
+  <div class="nav-container">
+
+    <a class="site-brand"
+       href="{{ '/' | relative_url }}">
+      {{ site.title }}
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+
+      {% for item in site.data.navigation %}
+
+        {% assign is_active = false %}
+
+        {% if page.url == item.url %}
+          {% assign is_active = true %}
+        {% elsif item.url == '/projects/' %}
+          {% assign prefix = page.url | slice: 0, 10 %}
+          {% if prefix == '/projects/' %}
+            {% assign is_active = true %}
+          {% endif %}
+        {% endif %}
+
+        <a href="{{ item.url | relative_url }}"
+           class="nav-link{% if is_active %} active{% endif %}"
+           {% if page.url == item.url %}
+             aria-current="page"
+           {% endif %}>
+
+          {{ item.title }}
+
+        </a>
+
+      {% endfor %}
+
+    </nav>
+
+  </div>
+
+</header>

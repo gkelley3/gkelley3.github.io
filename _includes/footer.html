@@ -1,0 +1,29 @@
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <p class="copyright">
+      &copy; {{ site.time | date: "%Y" }} {{ site.title }}
+    </p>
+
+    <div class="footer-links">
+
+      <a href="https://github.com/gkelley3">
+        GitHub
+      </a>
+
+      {% if site.linkedin %}
+        <a href="{{ site.linkedin }}">
+          LinkedIn
+        </a>
+      {% endif %}
+
+      <a href="{{ '/contact/' | relative_url }}">
+        Contact
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
